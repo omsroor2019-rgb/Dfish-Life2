@@ -46,10 +46,26 @@ jobs:
       - name: Resolve packages
         run: flutter pub get
 
+      - name: Validate CloudWave proxy URL
+        env:
+          CLOUDWAVE_PROXY_URL: ${{ secrets.CLOUDWAVE_PROXY_URL }}
+        shell: bash
+        run: |
+          if [[ -z "${CLOUDWAVE_PROXY_URL:-}" ]]; then
+            echo "::error::Missing GitHub Actions secret: CLOUDWAVE_PROXY_URL"
+            exit 1
+          fi
+          if [[ ! "$CLOUDWAVE_PROXY_URL" =~ ^https://[^/]+/?$ ]]; then
+            echo "::error::CLOUDWAVE_PROXY_URL must be the HTTPS base URL of the Render PHP proxy (not the CloudWave API key)."
+            exit 1
+          fi
+          echo "CloudWave proxy URL is configured."
+
       - name: Verify Firebase and API configuration
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
+          CLOUDWAVE_PROXY_URL: ${{ secrets.CLOUDWAVE_PROXY_URL }}
         run: dart run tool/verify_config.dart
 
       - name: Generate launcher icon
@@ -76,7 +92,12 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
-        run: flutter build apk --release --dart-define=API_FOOTBALL_KEY="$API_FOOTBALL_KEY" --dart-define=HIGHLIGHTLY_API_KEY="$HIGHLIGHTLY_API_KEY"
+          CLOUDWAVE_PROXY_URL: ${{ secrets.CLOUDWAVE_PROXY_URL }}
+        run: |
+          flutter build apk --release \
+            --dart-define=API_FOOTBALL_KEY="$API_FOOTBALL_KEY" \
+            --dart-define=HIGHLIGHTLY_API_KEY="$HIGHLIGHTLY_API_KEY" \
+            --dart-define=CLOUDWAVE_PROXY_URL="$CLOUDWAVE_PROXY_URL"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
