@@ -11,6 +11,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'admin/admin_portal.dart';
 import 'streams/streams_screen.dart';
+import 'cinema/cinema_screens.dart';
+import 'cinema/cinema_models.dart';
 import 'services/football_api.dart';
 import 'services/highlightly_api.dart';
 import 'services/firebase_runtime.dart';
@@ -407,7 +409,34 @@ class _HomeScreenState extends State<HomeScreen> {
         FeatureChip(icon: LucideIcons.users, text: 'اللاعبون'),
         FeatureChip(icon: LucideIcons.arrowLeftRight, text: 'الانتقالات'),
         FeatureChip(icon: LucideIcons.tv, text: 'التلفزيون'),
-        FeatureChip(icon: LucideIcons.clapperboard, text: 'الأفلام'),
+      ]),
+      const SizedBox(height: 18),
+      const SectionHeading('عالم السينما', subtitle: 'الأفلام والمسلسلات في مكان واحد'),
+      const SizedBox(height: 10),
+      Row(children: [
+        Expanded(child: Panel(
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CinemaCatalogScreen(initialType: CinemaMediaType.movie))),
+          padding: const EdgeInsets.all(13),
+          child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(LucideIcons.clapperboard, color: cMint, size: 23),
+            SizedBox(height: 10),
+            Text('الأفلام', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13)),
+            SizedBox(height: 3),
+            Text('اكتشف الأعمال السينمائية', style: TextStyle(color: cMuted, fontSize: 10)),
+          ]),
+        )),
+        const SizedBox(width: 9),
+        Expanded(child: Panel(
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CinemaCatalogScreen(initialType: CinemaMediaType.series))),
+          padding: const EdgeInsets.all(13),
+          child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(LucideIcons.tv, color: cMint, size: 23),
+            SizedBox(height: 10),
+            Text('المسلسلات', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13)),
+            SizedBox(height: 3),
+            Text('المواسم والحلقات', style: TextStyle(color: cMuted, fontSize: 10)),
+          ]),
+        )),
       ]),
       const SizedBox(height: 20),
     ]),
@@ -1907,7 +1936,8 @@ class MoreScreen extends StatelessWidget {
     _MoreTile(icon: LucideIcons.newspaper, title: 'أخبار كرة القدم', subtitle: 'مصادر رياضية رسمية وموثوقة', onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NewsScreen()))),
     _MoreTile(icon: LucideIcons.search, title: 'بحث اللاعبين والأندية', subtitle: 'ابحث بالاسم وافتح صفحة اللاعب أو النادي', onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SearchScreen()))),
     _MoreTile(icon: LucideIcons.tv, title: 'التلفزيون الرسمي', subtitle: 'مصادر القنوات الرسمية والمرخصة', onTap: () => _open(context, 'https://www.fifa.com/fifaplus/')),
-    _MoreTile(icon: LucideIcons.clapperboard, title: 'الأفلام والمسلسلات', subtitle: 'كتالوج التشغيل يحتاج مصدراً مرخصاً مستقلاً', onTap: () => _showInfo(context)),
+    _MoreTile(icon: LucideIcons.clapperboard, title: 'الأفلام', subtitle: 'تصفح مكتبة الأفلام وتفاصيلها', onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CinemaCatalogScreen(initialType: CinemaMediaType.movie)))),
+    _MoreTile(icon: LucideIcons.tv, title: 'المسلسلات', subtitle: 'المواسم والحلقات وتفاصيل المسلسلات', onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CinemaCatalogScreen(initialType: CinemaMediaType.series)))),
     _MoreTile(icon: LucideIcons.settings, title: 'الإعدادات', subtitle: 'اللغة والمظهر ومعلومات التطبيق', onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen()))),
     const SizedBox(height: 18),
     const SectionHeading('مصادر محتوى رسمية', subtitle: 'اضغط لفتح الموقع الرسمي'),
@@ -1960,7 +1990,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       const SizedBox(height: 8),
       const Text('تطوير عبد العزيز عوض بن ثابت', textAlign: TextAlign.center, style: TextStyle(color: cMuted, fontSize: 10)),
       const Text('جميع الحقوق محفوظة © DFISH LIVE', textAlign: TextAlign.center, style: TextStyle(color: cMuted, fontSize: 9)),
-      Center(child: GestureDetector(onTap: _versionTap, child: const Padding(padding: EdgeInsets.all(18), child: Text('DFISH LIVE · الإصدار 1.0.1', style: TextStyle(color: cMuted, fontSize: 10, letterSpacing: .4)))),),
+      Center(child: GestureDetector(onTap: _versionTap, child: const Padding(padding: EdgeInsets.all(18), child: Text('DFISH LIVE · الإصدار 1.0.8', style: TextStyle(color: cMuted, fontSize: 10, letterSpacing: .4)))),),
     ]),
   );
 }
