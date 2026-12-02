@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: dfish-live-cloudwave-proxy
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: CLOUDWAVE_API_KEY
+        sync: false
