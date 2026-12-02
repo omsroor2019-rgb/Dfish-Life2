@@ -27,6 +27,12 @@ void main() {
     exitCode = 1;
     return;
   }
+  final cinemaProxyUrl = Platform.environment['CLOUDWAVE_PROXY_URL'] ?? '';
+  if (cinemaProxyUrl.trim().isEmpty) {
+    stdout.writeln('ملاحظة: مكتبة الأفلام والمسلسلات ستعرض رسالة إعداد حتى نشر PHP proxy وضبط CLOUDWAVE_PROXY_URL.');
+  } else if (!cinemaProxyUrl.startsWith('https://')) {
+    problems.add('يجب أن تكون قيمة CLOUDWAVE_PROXY_URL رابط HTTPS لخادم PHP الوسيط.');
+  }
   final highlightlyKey = Platform.environment['HIGHLIGHTLY_API_KEY'] ?? '';
   if (highlightlyKey.trim().isEmpty) {
     stdout.writeln('ملاحظة: Highlightly غير مفعّل؛ سيستمر التطبيق باستخدام API-Football فقط.');
